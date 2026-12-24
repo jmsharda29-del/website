@@ -731,3 +731,66 @@ span.tbc, .badge, .mini-badge, .ribbon, .eyebrow-badge, .soon, .mobile-group, .m
 .cb-lang { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 10px; background: #fff; border-bottom: 1px solid var(--line); }
 .cb-lang button { min-height: 38px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--primary); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .cb-lang button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+p.hours { white-space: pre-line; }
+
+/* ---------- About Us text ---------- */
+.about-intro { max-width: 820px; margin: 8px 0 36px; }
+.about-intro h2 { font-weight: 700; margin-bottom: 4px; }
+.about-intro h3 { font-weight: 700; color: var(--primary); font-size: 20px; margin-bottom: 16px; }
+.about-intro p { font-size: 17px; line-height: 1.7; }
+.vm-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vm-card h2 { font-weight: 700; font-size: 22px; }
+.vm-card p { margin: 0; line-height: 1.65; }
+.ticks svg { background: none; color: var(--primary); padding: 0; }
+.about-closing { display: grid; gap: 4px; text-align: center; margin: 40px 0 24px; padding: 24px; background: var(--tint); border-radius: var(--radius); }
+.about-closing strong { font-size: 20px; color: var(--primary); }
+.about-closing em { font-size: 18px; color: var(--text); }
+@media (max-width: 960px) { .vm-grid.three { grid-template-columns: minmax(0, 1fr); } }
+.detail-lead { font-size: 17px; line-height: 1.7; }
+.tagline-row.slogans { margin: 24px 0 0; }
+.tagline-row.slogans { flex-direction: column; align-items: flex-start; }
+.tagline-row.slogans li { background: var(--primary); color: #fff; }
+
+/* ---------- Slogan band (separate from Key Benefits) ---------- */
+.slogan-band { position: relative; overflow: hidden; margin: 40px 0 8px; padding: 32px 32px 30px; border-radius: 24px;
+  background: linear-gradient(120deg, #EEF4FC 0%, #E3EDFA 55%, #D6E6F8 100%); display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: end; gap: 12px; }
+.slogan-bar { display: block; width: 72px; height: 4px; border-radius: 4px; background: var(--accent, #C9A227); margin-bottom: 14px; }
+.slogan-text h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: var(--primary); margin: 0 0 6px; line-height: 1.2; }
+.slogan-text p { font-size: 17px; color: var(--text-muted, #4A5568); margin: 0 0 20px; }
+.slogan-text ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.slogan-text li { display: flex; align-items: center; gap: 12px; background: var(--primary); color: #fff; border-radius: 999px; padding: 11px 20px 11px 16px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(11, 60, 125, .18); }
+.slogan-text li svg { flex: none; padding-right: 12px; box-sizing: content-box; border-right: 1px solid rgba(255,255,255,.35); }
+.slogan-art { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .slogan-band { grid-template-columns: minmax(0, 1fr); padding: 24px 18px; }
+  .slogan-art { width: 150px; justify-self: end; margin-top: -8px; }
+  .slogan-text li { border-radius: 18px; font-size: 14px; }
+}
+
+/* ---------- Mobile/tablet fit fixes ---------- */
+.hbox { max-width: 100%; }
+.hbox span.tbc { white-space: normal; max-width: 100%; }
+.calc-result dl div { flex-wrap: wrap; align-items: center; }
+.calc-result dt { min-width: 0; flex: 1 1 auto; }
+.calc-result dd { white-space: nowrap; margin-left: auto; }
+@media (max-width: 1100px) { .detail .calc { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .hbox { flex: 1 1 100%; }
+  .calc-result { padding: 20px 16px; }
+}
+/* Rates table becomes one card per scheme on phones */
+@media (max-width: 600px) {
+  .table-wrap:has(table.rates) { border: 0; background: none; overflow: visible; }
+  table.rates, table.rates tbody { display: block; width: 100%; }
+  table.rates thead { display: none; }
+  table.rates tr { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+  table.rates td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0; border: 0; text-align: right; }
+  table.rates td::before { content: attr(data-label); color: var(--muted, #5B6B80); font-size: 14px; text-align: left; flex: none; }
+  table.rates td.r-name { font-size: 17px; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.rates td.r-name::before { content: none; }
+}
+@media (max-width: 600px) {
+  table.rates td { justify-content: flex-end; flex-wrap: wrap; gap: 4px 6px; }
+  table.rates td::before { margin-right: auto; }
+}
+@media (max-width: 600px) { table.rates td.r-name { justify-content: flex-start; } }

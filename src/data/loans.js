@@ -40,12 +40,7 @@ export const loans = [
     periodMin: 1, periodMax: 3, periodUnit: 'year',
     purposesTitle: { en: 'Use it for', mr: 'कर्जाचा उपयोग' },
     purposes: [
-      { icon: 'House', en: 'Household needs', mr: 'घरगुती गरजांसाठी' },
-      { icon: 'GraduationCap', en: 'Education', mr: 'शिक्षणासाठी' },
-      { icon: 'HeartHandshake', en: 'Marriage', mr: 'लग्नासाठी' },
-      { icon: 'Stethoscope', en: 'Medical treatment', mr: 'वैद्यकीय उपचारासाठी' },
-      { icon: 'Plane', en: 'Travel', mr: 'प्रवासासाठी' },
-      { icon: 'Sparkles', en: 'Other personal needs', mr: 'इतर वैयक्तिक गरजांसाठी' },
+      { icon: 'User', en: 'Personal needs', mr: 'वैयक्तिक गरजांसाठी' },
     ],
     features: [
       { icon: 'Zap', en: 'Quick processing', mr: 'जलद प्रक्रिया' },
@@ -100,6 +95,7 @@ export const loans = [
       { icon: 'House', en: 'Your home', mr: 'घरासाठी' },
       { icon: 'Briefcase', en: 'Your business', mr: 'व्यवसायासाठी' },
       { icon: 'Target', en: 'Other goals', mr: 'स्वप्नपूर्तीसाठी' },
+      { icon: 'Sparkles', en: 'Other personal needs', mr: 'इतर वैयक्तिक गरजांसाठी' },
     ],
     features: [
       { icon: 'Building2', en: 'Loan against your property', mr: 'आपल्या मालमत्तेवर कर्ज' },

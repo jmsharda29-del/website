@@ -27,10 +27,10 @@ function RatesTable({ rows, kind, showCategory }) {
             const cat = showCategory && loanCategories.find((c) => c.id === s.category);
             return (
               <tr key={s.slug} className={s.featured ? 'row-featured' : ''}>
-                <td><a href={`#${kind}-${s.slug}`}>{tx(s.name)}</a></td>
-                {showCategory && <td>{cat && tx(cat.name)}</td>}
-                <td className="hl"><RateText scheme={s} /></td>
-                <td>{period ?? <Tbc />}</td>
+                <td className="r-name"><a href={`#${kind}-${s.slug}`}>{tx(s.name)}</a></td>
+                {showCategory && <td data-label={t('common.category')}>{cat && tx(cat.name)}</td>}
+                <td className="hl" data-label={t('common.ratePa')}><RateText scheme={s} /></td>
+                <td data-label={t('common.period')}>{period ?? <Tbc />}</td>
               </tr>
             );
           })}

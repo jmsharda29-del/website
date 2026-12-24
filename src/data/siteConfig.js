@@ -30,14 +30,19 @@ export const siteConfig = {
   // Phones: first one is the main number (top bar, call button)
   phones: [
     { number: '+91 84339 63171', href: '+918433963171', label: { en: 'Main', mr: 'मुख्य' }, status: 'tbc' },
-    { number: '+91 99303 30474', href: '+919930330474', label: { en: 'Daily collection', mr: 'दैनिक ठेव संकलन' }, status: 'tbc' },
   ],
   whatsapp: '918433963171', // country code + number, no "+" or spaces — TBC: confirm this number uses WhatsApp
 
   // Not known yet → shown as "Details coming soon"
   email: 'jmsharda29@gmail.com',
-  hours: { en: 'Office hours: 10 am – 4 pm', mr: 'कार्यालयीन वेळ: सकाळी 10 ते दुपारी 4' },
-  address: null,
+  hours: {
+    en: 'Mon to Fri 10am-4pm\nClosed on 2nd and 4th Saturday',
+    mr: 'सोम ते शुक्र सकाळी 10 ते दुपारी 4\nदुसरा व चौथा शनिवार बंद',
+  },
+  address: {
+    en: 'Omkar Galaxy, Shop No. 6, Galli No. 2, Near Ground, Kasheli Toll Naka, Kasheli – 421302',
+    mr: 'ओंकार गॅलेक्सी, शॉप नं. 6, गल्ली नं. 2, ग्राउंडजवळ, काशेळी टोल नाका, काशेळी – 421302',
+  },
 
   social: {
     facebook: null,
@@ -47,8 +52,8 @@ export const siteConfig = {
 
   // Shown once in the footer while parts of the site are placeholders. Set to null when complete.
   demoNote: {
-    en: 'Some details (address, board members, deposit rates) are still being added.',
-    mr: 'काही माहिती (पत्ता, संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
+    en: 'Some details (board members, deposit rates) are still being added.',
+    mr: 'काही माहिती (संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
   },
 };
 

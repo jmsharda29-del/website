@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { Eye, Target, Quote, Handshake } from 'lucide-react';
+import { Eye, Target, Quote, Handshake, Gem, CheckCircle2 } from 'lucide-react';
 import PageBanner from '../components/common/PageBanner';
 import Tbc from '../components/common/Tbc';
 import { directors, directorsStatus, chairman, vision, mission } from '../data/directors';
 import { siteConfig } from '../data/siteConfig';
+import { about } from '../data/about';
 import { useLang } from '../lib/i18n';
 
 function Avatar({ photo, size }) {
@@ -46,19 +47,36 @@ export default function About({ section }) {
           <ul className="tagline-row">
             {[siteConfig.tagline, tg.savings, tg.dreams, tg.trust, tg.drops].map((x) => <li key={x.en}>{tx(x)}</li>)}
           </ul>
-          {/* Vision & mission hidden until the text is provided */}
-          {false && <div className="vm-grid">
-            <div className="vm-card">
-              <span className="vm-icon"><Eye size={26} aria-hidden="true" /></span>
-              <h2>{t('about.vision')}</h2>
-              {vision ? <p className="lead">{tx(vision)}</p> : <Tbc />}
-            </div>
+          <div className="about-intro">
+            <h2>{tx(about.title)}</h2>
+            <h3>{tx(about.name)}</h3>
+            {tx(about.intro).map((p) => <p key={p}>{p}</p>)}
+          </div>
+
+          <div className="vm-grid three">
             <div className="vm-card">
               <span className="vm-icon"><Target size={26} aria-hidden="true" /></span>
-              <h2>{t('about.mission')}</h2>
-              {mission ? <ul className="ticks">{tx(mission).map((m) => <li key={m}>{m}</li>)}</ul> : <Tbc />}
+              <h2>{tx(about.mission.title)}</h2>
+              <p>{tx(about.mission.text)}</p>
             </div>
-          </div>}
+            <div className="vm-card">
+              <span className="vm-icon"><Eye size={26} aria-hidden="true" /></span>
+              <h2>{tx(about.vision.title)}</h2>
+              <p>{tx(about.vision.text)}</p>
+            </div>
+            <div className="vm-card">
+              <span className="vm-icon"><Gem size={26} aria-hidden="true" /></span>
+              <h2>{tx(about.values.title)}</h2>
+              <ul className="ticks">
+                {tx(about.values.list).map((v) => <li key={v}><CheckCircle2 size={20} aria-hidden="true" /> {v}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div className="about-closing">
+            <strong>{tx(about.name)}</strong>
+            <em>{tx(about.closing)}</em>
+          </div>
           <p className="fine">{t('about.regLine', { no: siteConfig.registrationNo })}</p>
         </div>
       </section>

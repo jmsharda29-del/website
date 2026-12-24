@@ -26,9 +26,9 @@ export default function Branches() {
               </div>
               <div className="branch-body">
                 <h2>{tx(b.name)} {b.isHead && <span className="badge"><Star size={12} aria-hidden="true" /> {t('common.headOffice')}</span>}</h2>
-                <p><MapPin size={16} aria-hidden="true" /> {b.address ?? <Tbc />}</p>
+                <p><MapPin size={16} aria-hidden="true" /> {b.address ? tx(b.address) : <Tbc />}</p>
                 <p><Phone size={16} aria-hidden="true" /> <a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></p>
-                <p><Clock size={16} aria-hidden="true" /> {b.hours ? tx(b.hours) : <Tbc />}</p>
+                <p className="hours"><Clock size={16} aria-hidden="true" /> {b.hours ? tx(b.hours) : <Tbc />}</p>
                 {b.mapQuery && (
                   <Button href={mapLink(b.mapQuery)} variant="outline" target="_blank" rel="noopener">
                     <Navigation size={16} aria-hidden="true" /> {t('btn.directions')}

@@ -87,7 +87,7 @@ export default function Contact() {
               <p key={p.href}><Phone size={18} aria-hidden="true" /> <span><a href={`tel:${p.href}`}>{p.number}</a> <small className="ph-label">{tx(p.label)}</small></span></p>
             ))}
             <p><Mail size={18} aria-hidden="true" /> {siteConfig.email ? <EmailLink /> : <Tbc />}</p>
-            <p><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
+            <p className="hours"><Clock size={18} aria-hidden="true" /> {siteConfig.hours ? tx(siteConfig.hours) : <Tbc />}</p>
           </aside>
         </div>
       </section>

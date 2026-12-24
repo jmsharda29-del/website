@@ -13,7 +13,8 @@ import { dailyScheme } from '../../data/deposits';
 export default function DailyCalc() {
   const { t } = useLang();
   const rate = dailyScheme.rateMin;
-  const maxDays = 365 * (dailyScheme.periodMax || 1);
+  // No fixed period for the scheme: the calculator goes up to 10 years (3650 days)
+  const maxDays = dailyScheme.periodMax ? 365 * dailyScheme.periodMax : 3650;
   const [daily, setDaily] = usePersist('daily.amount', dailyScheme.example.daily);
   const [days, setDays] = usePersist('daily.days', dailyScheme.example.days);
 

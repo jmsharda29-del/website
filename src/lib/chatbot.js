@@ -74,7 +74,7 @@ const callLinks = (lang) => [
 const menuOptions = (lang) => [
   { label: L(lang, 'Loans', 'कर्ज योजना'), q: 'loans' },
   { label: L(lang, 'Deposits', 'ठेव योजना'), q: 'deposits' },
-  { label: L(lang, 'Daily Collection', 'दैनिक ठेव संकलन'), q: 'deposit:daily-collection' },
+  { label: L(lang, 'Daily Savings', 'दैनिक बचत'), q: 'deposit:daily-collection' },
   { label: L(lang, 'Interest rates', 'व्याजदर'), q: 'rates' },
   { label: L(lang, 'Documents', 'कागदपत्रे'), q: 'docs' },
   { label: L(lang, 'Office & timings', 'कार्यालय व वेळ'), q: 'branch' },
@@ -172,7 +172,7 @@ export function reply(raw, lang) {
     options: [backToMenu(lang)],
   };
 
-  // Daily Collection calculation: "200 daily", "दररोज 150", "100 for 200 days"
+  // Daily Savings calculation: "200 daily", "दररोज 150", "100 for 200 days"
   const nums = (input.match(/\d[\d,]*/g) || []).map((n) => Number(n.replace(/,/g, '')));
   if (nums.length && (has(s, words.daily) || /day|दिवस/.test(s))) {
     const daily = nums[0];

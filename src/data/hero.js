@@ -17,10 +17,10 @@ export const heroSlides = [
     art: 'savings',
     title: { en: "Today's small savings, tomorrow's big wealth!", mr: 'आजची छोटी बचत, उद्याची मोठी संपत्ती!' },
     text: {
-      en: 'Daily Collection Scheme: save a fixed amount every day and earn 5% p.a. interest.',
-      mr: 'दैनिक ठेव संकलन योजना: दररोज ठराविक बचत करा आणि वार्षिक 5% व्याज मिळवा.',
+      en: 'Daily Savings Scheme: save a fixed amount every day and earn 5% p.a. interest.',
+      mr: 'दैनिक बचत योजना: दररोज ठराविक बचत करा आणि वार्षिक 5% व्याज मिळवा.',
     },
-    cta: { label: { en: 'Daily Collection Scheme', mr: 'दैनिक ठेव संकलन योजना' }, href: '#deposit-daily-collection' },
+    cta: { label: { en: 'Daily Savings Scheme', mr: 'दैनिक बचत योजना' }, href: '#deposit-daily-collection' },
     cta2: { label: { en: 'Calculate your savings', mr: 'आपली बचत मोजा' }, href: '#calc-daily' },
   },
   {

@@ -1,6 +1,5 @@
 import { ArrowRight, Star } from 'lucide-react';
 import Icon from '../common/Icon';
-import { RateText } from '../common/Card';
 import { useLang } from '../../lib/i18n';
 
 function MegaItem({ s, kind, featured }) {
@@ -10,7 +9,6 @@ function MegaItem({ s, kind, featured }) {
       <span className="mega-icon"><Icon name={s.icon} size={20} /></span>
       <span>
         <strong>{tx(s.name)} {featured && <em className="mini-badge"><Star size={11} aria-hidden="true" /> {t('common.featured')}</em>}</strong>
-        <small><RateText scheme={s} compact /></small>
       </span>
     </a>
   );

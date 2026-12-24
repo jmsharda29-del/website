@@ -16,10 +16,10 @@ export default function DailyFeature() {
           <span className="eyebrow-badge"><Star size={14} aria-hidden="true" /> {t('daily.flagship')}</span>
           <h2>{tx(s.name)}</h2>
           <p className="daily-tag">{tx(s.tagline)}</p>
-          <p className="daily-tag2">{tx(s.tagline2)}</p>
+          {s.tagline2 && <p className="daily-tag2">{tx(s.tagline2)}</p>}
           <div className="daily-stats">
             <div><span>{t('common.interest')} ({t('common.simple')})</span><strong><RateText scheme={s} /></strong></div>
-            <div><span>{t('common.period')}</span><strong>{periodRange(s, lang)} <small>({tx(s.periodNote)})</small></strong></div>
+            <div><span>{t('common.period')}</span><strong>{periodRange(s, lang)}{s.periodNote && <small> ({tx(s.periodNote)})</small>}</strong></div>
           </div>
           <p className="daily-drops">{tx(siteConfig.taglines.drops)}</p>
           <div className="hero-btns">
