@@ -51,10 +51,7 @@ export const siteConfig = {
   },
 
   // Shown once in the footer while parts of the site are placeholders. Set to null when complete.
-  demoNote: {
-    en: 'Some details (board members, deposit rates) are still being added.',
-    mr: 'काही माहिती (संचालक मंडळ, ठेवींचे व्याजदर) लवकरच उपलब्ध होईल.',
-  },
+  demoNote: null,
 };
 
 export const mainPhone = siteConfig.phones[0];

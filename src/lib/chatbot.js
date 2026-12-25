@@ -10,6 +10,7 @@ import { deposits, dailyScheme } from '../data/deposits';
 import { branches } from '../data/branches';
 import { siteConfig, mainPhone } from '../data/siteConfig';
 import { rateRange, periodRange, dailyCollection } from './scheme';
+import { about } from '../data/about';
 import { inr } from './format';
 
 const L = (lang, en, mr) => (lang === 'mr' ? mr : en);
@@ -31,7 +32,7 @@ const words = {
   human: ['person', 'staff', 'manager', 'agent', 'human', 'talk', 'complaint', 'grievance', 'takrar', 'तक्रार', 'कर्मचारी', 'व्यवस्थापक'],
   member: ['member', 'membership', 'sabhasad', 'सभासद', 'join', 'account', 'khate', 'खाते', 'open account'],
   apply: ['apply', 'arj', 'अर्ज', 'how to get', 'kasa', 'कसे', 'कसा'],
-  about: ['about', 'society', 'sanstha', 'संस्था', 'since', 'established', 'स्थापना'],
+  about: ['about', 'society', 'sanstha', 'संस्था', 'since', 'established', 'स्थापना', 'mission', 'vision', 'values', 'ध्येय', 'स्वप्न', 'मूल्ये', 'आमच्याविषयी'],
 };
 
 // Extra words that point to one scheme
@@ -95,6 +96,7 @@ function loanReply(s, lang) {
   text.push(rateLine(s, lang));
   const p = periodRange(s, lang);
   if (p) text.push(L(lang, `Repayment period: ${p}`, `परतफेड कालावधी: ${p}`));
+  if (s.purposes?.length) text.push(`${s.purposesTitle ? tx(lang, s.purposesTitle) : L(lang, 'Use it for', 'कर्जाचा उपयोग')}: ` + s.purposes.map((x) => tx(lang, x)).join(', '));
   if (s.features?.length) text.push('• ' + s.features.map((f) => tx(lang, f)).join('\n• '));
   const links = [{ label: L(lang, 'Full details', 'संपूर्ण माहिती'), href: `#loan-${s.slug}`, kind: 'page' }];
   if (s.rateType === 'pa' && s.rateMin != null) links.push({ label: L(lang, 'Calculate EMI', 'ईएमआय मोजा'), href: `#emi-${s.slug}`, kind: 'page' });
@@ -108,10 +110,12 @@ function loanReply(s, lang) {
 function depositReply(s, lang) {
   const text = [`**${tx(lang, s.name)}**`];
   if (s.tagline || s.summary) text.push(tx(lang, s.tagline || s.summary));
+  if (s.description) text.push(tx(lang, s.description).at(-1));
   text.push(rateLine(s, lang));
   const p = periodRange(s, lang);
   if (p) text.push(L(lang, `Period: ${p}`, `कालावधी: ${p}`));
-  if (s.features?.length) text.push('• ' + s.features.map((f) => tx(lang, f)).join('\n• '));
+  if (s.features?.length) text.push(`${s.featuresTitle ? tx(lang, s.featuresTitle) : L(lang, 'Key benefits', 'वैशिष्ट्ये')}:\n• ` + s.features.map((f) => tx(lang, f)).join('\n• '));
+  if (s.closing) text.push(`✨ ${tx(lang, s.closing)}`);
   const links = [{ label: L(lang, 'Full details', 'संपूर्ण माहिती'), href: `#deposit-${s.slug}`, kind: 'page' }];
   const options = [{ label: L(lang, 'Other deposits', 'इतर ठेव योजना'), q: 'deposits' }, backToMenu(lang)];
   if (s.slug === dailyScheme.slug) {
@@ -121,7 +125,7 @@ function depositReply(s, lang) {
       `Example: ${inr(ex.daily)} a day for ${ex.days} days → you deposit ${inr(r.deposited)}, approx. interest ${inr(r.interest)}, approx. maturity ${inr(r.maturity)}.`,
       `उदाहरण: दररोज ${inr(ex.daily)}, ${ex.days} दिवस → जमा ${inr(r.deposited)}, अंदाजे व्याज ${inr(r.interest)}, अंदाजे मुदतपूर्ती रक्कम ${inr(r.maturity)}.`));
     text.push(L(lang, 'Type an amount, e.g. "200 daily", and I will calculate it.', 'रक्कम लिहा, उदा. "दररोज 200", मी हिशोब करून सांगतो.'));
-    links.push({ label: L(lang, 'Daily calculator', 'दैनिक ठेव कॅल्क्युलेटर'), href: '#calc-daily', kind: 'page' });
+    links.push({ label: L(lang, 'Daily calculator', 'दैनिक बचत कॅल्क्युलेटर'), href: '#calc-daily', kind: 'page' });
   }
   return { text, links: [...links, ...callLinks(lang)], options };
 }
@@ -273,7 +277,15 @@ export function reply(raw, lang) {
   };
 
   if (has(s, words.about)) return {
-    text: [`**${tx(lang, siteConfig.name)}**`, tx(lang, siteConfig.tagline), L(lang, `Serving members since ${tx(lang, siteConfig.established)}.`, `${tx(lang, siteConfig.established)} पासून सभासदांच्या सेवेत.`)],
+    text: [
+      `**${tx(lang, siteConfig.name)}**`,
+      tx(lang, about.intro)[0],
+      `**${tx(lang, about.mission.title)}:** ${tx(lang, about.mission.text)}`,
+      `**${tx(lang, about.vision.title)}:** ${tx(lang, about.vision.text)}`,
+      `**${tx(lang, about.values.title)}:**\n• ` + tx(lang, about.values.list).join('\n• '),
+      L(lang, `Serving members since ${tx(lang, siteConfig.established)}.`, `${tx(lang, siteConfig.established)} पासून सभासदांच्या सेवेत.`),
+      `✨ ${tx(lang, about.closing)}`,
+    ],
     links: [{ label: L(lang, 'About us', 'आमच्याविषयी'), href: '#about', kind: 'page' }],
     options: [backToMenu(lang)],
   };
